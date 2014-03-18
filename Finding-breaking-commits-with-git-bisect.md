@@ -30,7 +30,7 @@ git checkout tags/v3-00
 git submodule update
 ```
 
-Note that I sneaked the submodule update command in there, which is generally a good idea. With this we can rebuild the Haxe compiler in a separate shell window. Since I'm a windows user, I'm doing this:
+Note that I sneaked the submodule update command in there, which is generally a good idea. With this we can rebuild the Haxe compiler. Since I'm a windows user, I'm doing this:
 
 ```
 make -f Makefile.win MSVC=1 clean

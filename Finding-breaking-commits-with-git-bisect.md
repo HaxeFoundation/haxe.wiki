@@ -34,7 +34,7 @@ Note that I sneaked the submodule update command in there, which is generally a 
 
 ```
 make -f Makefile.win MSVC=1 clean
-make -F Makefile.win MSVC=1
+make -f Makefile.win MSVC=1
 ```
 
 Obviously you could make a small batch/script file for this as you'll be running it a few time.
@@ -55,7 +55,7 @@ And build the Haxe compiler again:
 
 ```
 make -f Makefile.win MSVC=1 clean
-make -F Makefile.win MSVC=1
+make -f Makefile.win MSVC=1
 ```
 
 We check the user code to see if it works now. If it does, we mark the revision as good, otherwise we mark it as bad. Now we only have to repeat this process until the breaking commit has been found.

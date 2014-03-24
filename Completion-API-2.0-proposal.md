@@ -74,3 +74,5 @@ Attribute name conventions
 4. `tp` = type path. This is only defined for toplevel global and type where it's the path to the type.
 
 I'm omitting `d` = doc because I think that would be a big overhead to have it part of individual completion requests. We should maybe have that as a distinct completion mode?
+
+_NC note : we're just talking about printing text. While documentation occupy a big part of the output, it's not an overhead CPU/Memory wise_

@@ -9,6 +9,8 @@ General
 
 * Recursive abstract `@:arrayAccess` methods now error instead of silently generating an array access expression.
 
+* There was a parser bug which caused `cast (a).b` to be parsed as `(cast a).b` instead of the intended `cast ((a).b)`. This has been fixed but might be observed as a regression in rare cases.
+ 
 Flash
 ========
 

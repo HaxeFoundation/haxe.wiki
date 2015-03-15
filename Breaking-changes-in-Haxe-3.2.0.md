@@ -21,6 +21,11 @@ C#
 
 * Shift operations (`<<`, `>>`) on `UInt` are now typed as `UInt` instead of `Int`. If the previous semantics are required the result can be type-hinted back to `Int`: `(a << b : Int)`
 
+Javascript
+========
+
+* The HTML externs are now generated from a different source. Refer to https://github.com/HaxeFoundation/html-externs#haxe-32-api-migration for an overview.
+
 Macro
 =========
 

@@ -10,6 +10,8 @@ General
 * Recursive abstract `@:arrayAccess` methods now error instead of silently generating an array access expression.
 
 * There was a parser bug which caused `cast (a).b` to be parsed as `(cast a).b` instead of the intended `cast ((a).b)`. This has been fixed but might be observed as a regression in rare cases.
+
+* Int64 is an abstract type now. While usage remains mostly the same, it is no longer possible to use any direct run-time reflection on it. We added `Int64.is` which can be used in place of `Std.is(value, Int64)`.
  
 Flash
 ========

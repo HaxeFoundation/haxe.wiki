@@ -28,6 +28,8 @@ Javascript
 
 * The HTML externs are now generated from a different source. Refer to https://github.com/HaxeFoundation/html-externs#haxe-32-api-migration for an overview.
 
+* `js.Lib.alert()` has been deprecated and will now generate a warning. Please use `js.Browser.alert()` instead.
+
 Macro
 =========
 

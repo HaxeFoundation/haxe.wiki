@@ -34,3 +34,5 @@ Macro
 =========
 
 * The status of structure extensions is now `AExtend` instead of `AClosed`.
+
+* Expressions returned from macros no longer have access to private fields. If you're suddenly getting `Cannot access private field` errors, that's probably it. To gain access to private fields, a returned expression should be wrapped in `@:privateAccess` metadata (see https://github.com/HaxeFoundation/haxe/issues/3714).

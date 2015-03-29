@@ -30,6 +30,8 @@ Javascript
 
 * `js.Lib.alert()` has been deprecated and will now generate a warning. Please use `js.Browser.alert()` instead.
 
+* `js.html.EventListener` now reflects the [Event Listener Class](http://mdn.beonex.com/en/DOM/EventListener.html), and `js.html.EventTarget` has been updated to accept either a `js.html.EventListener` or a `haxe.Constraints.Function`.  In places where you explicitly expected an `js.html.EventListener` before, you should change to expect a `haxe.Constraints.Function`
+
 Macro
 =========
 

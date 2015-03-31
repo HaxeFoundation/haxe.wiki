@@ -35,7 +35,7 @@ Javascript
 C++
 ========
 
-* Static fields can no longer be accessed via Reflect.field on a class instance (see #4107).
+* Static fields can no longer be accessed via Reflect.field on a class instance (see https://github.com/HaxeFoundation/haxe/issues/4107).
 
 Macro
 =========

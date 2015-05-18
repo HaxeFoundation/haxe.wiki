@@ -13,6 +13,8 @@ General
 
 * Int64 is an abstract type now. While usage remains mostly the same, it is no longer possible to use any direct run-time reflection on it. We added `Int64.is` which can be used in place of `Std.is(value, Int64)`.
  
+* The parser no longer accepts leading zeroes in integer literals. This has been removed in order to not give the wrong impression about Haxe supporting C's octal notation.
+
 Flash
 ========
 

@@ -1,7 +1,7 @@
 Pattern matching
 ================
 
- * Constant expression expected: The compiler no longer allows matching on non-inline fields unless they are read-only (`(default, never)`).
+ * "Constant expression expected": The compiler no longer allows matching on non-inline fields unless they are read-only (`(default, never)`).
  * Pattern resolution order is now consistent with resolution order for normal typing. This might resolve an unqualified identifier pattern differently. Refer to <http://haxe.org/manual/type-system-resolution-order.html> for more information on how resolution order works.
 
 Macros

@@ -20,6 +20,13 @@ Miscellaneous
 
 * Modifying a Map while iterating is no longer specified.
 
-TODO
-========
- * ES5 default (https://github.com/HaxeFoundation/haxe/pull/4970)
+JavaScript standard compilance
+==============================
+
+Haxe now generates JavaScript code for ECMAScript 5 (ES5) compliant runtimes by default (this was enabled with `-D js-es5` before).
+
+This means that it can break for some browser that doesn't support ES5, such as Internet Explorer 8 and earlier. To keep ES3 compatibility, use the new define `-D js-es=3`.
+
+If not set manually, `js_es` value will be set to `5` by default. In future, this define will be used for generating JS code for more modern standard versions.
+
+When writing JS specific code, you can use conditional compilation expressions like `#if (js_es >= 5)` to have different implementations for different ES versions. The old `js_es5` define is kept for backward-compatibility when `js_es` is equal or greater than `5`, however it's advised to use the new `js_es` define instead.

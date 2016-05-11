@@ -1,4 +1,4 @@
-# Welcome to the Haxe wiki!
+### Welcome to the Haxe wiki!
 
 
 For information on on using Haxe, consult the [Haxe documentation](http://haxe.org/documentation):

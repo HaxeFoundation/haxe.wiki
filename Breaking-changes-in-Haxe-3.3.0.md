@@ -8,6 +8,7 @@ Macros
 =================
 
  * `@:enum abstract` types are now transformed *after* their build macro has run. Build macros should no longer manually add `@:impl` and make the field `static`/`inline`.
+ * It is no longer possible to use multiple type parameters named `Const`. Consider using the new `@:const T` feature instead.
 
 Typing
 ===============

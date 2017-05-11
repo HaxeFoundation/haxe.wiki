@@ -14,4 +14,4 @@ function doSomething<T>(i:Float, i2:Null<T>):T {
 fn = doSomething; // it's always tricky to deal with pointers to generic functions. But this is specially hard
 ```
 
-This problem was the base on some decisions on for example the C# target, where every argument is sent in both an `object` (dynamic) form, and a `double` form (to avoid unboxing when possible). Using C# delegates on this environment was very inefficient.
+This problem was the base on some decisions on for example the C# target, where every argument is sent in both an `object` (dynamic) form, and a `double` form (to avoid unboxing when possible). Using C# delegates on this environment wasn't possible, due to the constraints (specially involving reflection/dynamic).

@@ -48,4 +48,13 @@ This is an important change for IDE support maintainers: all display query offse
 This makes haxe report proper positions for source files containing multi-byte characters, such as Cyrillic, CJK and others. This also should make it easier for editors to integrate with haxe ide services, since they mostly work with character offsets as well. If the editor has the handling position conversion by e.g. encoding/decoding the file on-request, this should be disabled for Haxe 4.
 
 Related issue: https://github.com/HaxeFoundation/haxe/issues/5163
+
 Related PR: https://github.com/HaxeFoundation/haxe/pull/6172
+
+## 1-based column numbers in compiler errors and warnings
+
+Haxe now reports both line and column number starting from 1. This is more consistent and is what a lot of editors expect when processing build output for capturing error messages.
+
+If you're parsing the position string (e.g. `main.hx:3: characters 17-25`) for further processing, please note that `characters` numbers are now 1-based. This can be disabled with `-D old-error-format` compiler argument.
+
+Related PR: https://github.com/HaxeFoundation/haxe/pull/6391

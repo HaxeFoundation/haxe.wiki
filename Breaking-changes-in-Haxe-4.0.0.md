@@ -38,3 +38,14 @@ Before this node, such identifiers were represented by a `TLocal` node pointing 
 to point an actually declared variable, so having to check whether a given local variable is unbound every time is error-prone.
 
 Related PR: https://github.com/HaxeFoundation/haxe/pull/6424
+
+## Unicode-aware lexer
+
+Haxe now expects the source files (`.hx`) to be UTF-8 encoded and positions reported and expected by the compiler now contain character offsets instead of byte offsets.
+
+This is an important change for IDE support maintainers: all display query offsets and all reported positions must be treated as character-based rather than byte-based.
+
+This makes haxe report proper positions for source files containing multi-byte characters, such as Cyrillic, CJK and others. This also should make it easier for editors to integrate with haxe ide services, since they mostly work with character offsets as well. If the editor has the handling position conversion by e.g. encoding/decoding the file on-request, this should be disabled for Haxe 4.
+
+Related issue: https://github.com/HaxeFoundation/haxe/issues/5163
+Related PR: https://github.com/HaxeFoundation/haxe/pull/6172

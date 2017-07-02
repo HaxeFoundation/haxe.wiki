@@ -58,3 +58,29 @@ Haxe now reports both line and column number starting from 1. This is more consi
 If you're parsing the position string (e.g. `main.hx:3: characters 17-25`) for further processing, please note that `characters` numbers are now 1-based. This can be disabled with `-D old-error-format` compiler argument.
 
 Related PR: https://github.com/HaxeFoundation/haxe/pull/6391
+
+## New syntax: arrow functions
+
+Haxe 4 now supports short arrow function syntax in the form of `(a, b) -> a + b` which is equivalent to `function(a, b) return a + b`.
+
+While it's an obvious feature for language users, IDE maintainers will need to add support for this new syntax. In short:
+
+```haxe
+// no args
+() -> expr
+
+// with args
+(arg1, arg2) -> expr
+
+// args with type hints
+(arg1:Type1, arg2:Type2) -> expr
+
+// return type hint is not supported for arrow functions due to syntax ambiguity,
+// one can use type-check syntax in the function expression
+(arg1:Type) -> (expr:ReturnType)
+
+// single-arg-no-type-hint convenience special case (no parenthesis required)
+arg -> expr
+```
+
+Related proposal: https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0002-arrow-functions.md

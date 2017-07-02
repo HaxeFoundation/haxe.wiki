@@ -39,6 +39,18 @@ to point an actually declared variable, so having to check whether a given local
 
 Related PR: https://github.com/HaxeFoundation/haxe/pull/6424
 
+## New macro interpreter
+
+The interpreter used for running scripts and executing macros has been rewritten for better performance and maintainability. There are two things to consider regarding backward compatibility in this change:
+
+First, the target name for the interpreter is now `eval`, not `neko`, so if the code contains `#if neko` conditional compilation implying that it also affects interpreter, that has to be changed to `#if eval` or `#if (neko || eval)`. The `macro` define is of course still present when running macros.
+
+Second, because of the new target now has a JIT-compilation step, it's a bit more strict about compiling code that was meant for another target. For example, if a module with your macro function also contains a method with code like `untyped __js__`, the previous interpreter would not complain about it unless you actually execute that method. The new interpreter will fail at JIT-compilation stage. To fix this, the code that is not meant to run on eval should be skipped, for example by fencing it with `#if <target-define>` or `#if !macro`, or by moving it into a separate module that won't be loaded in the interpreter context.
+
+Related PR: https://github.com/HaxeFoundation/haxe/pull/6319
+
+Related blog post: http://haxe.org/blog/eval/
+
 ## Unicode-aware lexer
 
 Haxe now expects the source files (`.hx`) to be UTF-8 encoded and positions reported and expected by the compiler now contain character offsets instead of byte offsets.

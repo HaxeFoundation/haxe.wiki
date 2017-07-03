@@ -96,3 +96,15 @@ arg -> expr
 ```
 
 Related proposal: https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0002-arrow-functions.md
+
+## New syntax: named function type arguments
+
+Haxe 4 adds optional argument names for the function type.
+
+```
+arg1:Type1 -> arg2:Type2 -> Ret
+```
+
+This allows for better self-documenting code, and enables better IDE services, e.g. showing argument names in signature hints, or provide sensible argument names for auto-generated callback function/method.
+
+Related PR: https://github.com/HaxeFoundation/haxe/pull/6428

@@ -63,6 +63,8 @@ Related issue: https://github.com/HaxeFoundation/haxe/issues/5163
 
 Related PR: https://github.com/HaxeFoundation/haxe/pull/6172
 
+If your IDE have Haxe 3.x support, you can add `-D old-error-format` to keep compiler completion working using previous behavior. Other advanced completion services will not work with bytes position.
+
 ## 1-based column numbers in compiler errors and warnings
 
 Haxe now reports both line and column number starting from 1. This is more consistent and is what a lot of editors expect when processing build output for capturing error messages.

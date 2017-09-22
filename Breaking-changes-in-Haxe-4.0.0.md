@@ -1,5 +1,9 @@
 # Important and breaking changes in Haxe 4
 
+## `final` keyword
+
+`final` is a new keyword and can no longer be used as an identifier.
+
 ## abstract Null\<T>
 
 The `Null<T>` type is now `@:coreType abstract` instead of a `typedef` to `T`.
@@ -98,3 +102,15 @@ arg -> expr
 ```
 
 Related proposal: https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0002-arrow-functions.md
+
+## haxe.unit removal
+
+The classes in haxe.unit have been removed. They are still available from the hx3compat library. For more elaborate unit testing frameworks, consider using [utest](http://lib.haxe.org/p/utest/) or [munit](http://lib.haxe.org/p/munit/).
+
+## List to Array
+
+Some occurrences of `List` in the standard library have been replaced with `Array`. This might require some small changes in user code.
+
+## haxe.xml.Fast is now an abstract
+
+While usage remains the same, it is no longer possible to use haxe.xml.Fast as a class (e.g. extending it or using reflection on it).

@@ -10,6 +10,8 @@ function set_some(value) {
 }
 ```
 
+Use `-D haxe3compat` to get warnings pointing to places that need to be fixed.
+
 ## `final` keyword
 
 `final` is a new keyword and can no longer be used as an identifier.

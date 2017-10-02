@@ -1,5 +1,15 @@
 # Important and breaking changes in Haxe 4
 
+## Assigning field in a closure in a setter bugfix
+
+```haxe
+function set_some(value) {
+  var old = some;
+  some = value;
+  rollbacks.push(function() some = old); // <-- bypasses setter now as it should
+}
+```
+
 ## `final` keyword
 
 `final` is a new keyword and can no longer be used as an identifier.

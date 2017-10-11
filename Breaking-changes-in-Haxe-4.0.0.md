@@ -115,6 +115,26 @@ arg -> expr
 
 Related proposal: https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0002-arrow-functions.md
 
+## New function type syntax
+
+In addition to the old `Int->Void` function type syntax, Haxe 4 now has new syntax for specifying function types with support for argument names.
+
+```haxe
+// no args
+() -> Void
+
+// unnamed args
+(Int, String) -> Bool
+
+// named args
+(name:String) -> Void
+
+// named, unnamed and optional args mixed
+(arg1:Type1, ?arg2:Type2, Type3) -> Ret
+```
+
+Related proposal: https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0003-new-function-type.md
+
 ## haxe.unit removal
 
 The classes in haxe.unit have been removed. They are still available from the hx3compat library. For more elaborate unit testing frameworks, consider using [utest](http://lib.haxe.org/p/utest/) or [munit](http://lib.haxe.org/p/munit/).

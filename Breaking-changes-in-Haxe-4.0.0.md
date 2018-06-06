@@ -146,3 +146,14 @@ Some occurrences of `List` in the standard library have been replaced with `Arra
 ## haxe.xml.Fast is now an abstract
 
 While usage remains the same, it is no longer possible to use haxe.xml.Fast as a class (e.g. extending it or using reflection on it).
+
+## Syntax change for multiple parameter constraints
+
+The syntax `T:(A, B)` is no longer supported and has been replaced by `T : A & B`. We decided to break this because there was a [syntactic conflict](https://github.com/HaxeFoundation/haxe/issues/7006).
+
+See https://github.com/HaxeFoundation/haxe/pull/7127
+
+## Static extension restrictions
+
+1. Static extensions no longer resolve on an implicit `this` type. This was a little-known feature which could affect resolution order in some instances (related: https://github.com/HaxeFoundation/haxe/issues/6036)
+2. Static extensions no longer apply abstract field-casts. (https://github.com/HaxeFoundation/haxe/issues/5924)

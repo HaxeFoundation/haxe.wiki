@@ -22,7 +22,7 @@ The `Null<T>` type is now `@:coreType abstract` instead of a `typedef` to `T`.
 It still supports implicit conversion from and to `T`, as well as forwarding
 any field access to `T`, so its basic usage shouldn't be affected at all.
 
-However, this change affects macros. Becasue it's not a `typedef` now, it won't be
+However, this change affects macros. Because it's not a `typedef` now, it won't be
 automatically followed by `Context.follow` and it won't be matched by the `TType`
 constructor. Instead it's now represented as a `TAbstract` instance, so if a macro
 is handling `Null` specifically, it needs to be changed to match `TAbstract` instead of

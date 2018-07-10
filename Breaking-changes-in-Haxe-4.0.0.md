@@ -139,6 +139,10 @@ Related proposal: https://github.com/HaxeFoundation/haxe-evolution/blob/master/p
 
 The classes in haxe.unit have been removed. They are still available from the hx3compat library. For more elaborate unit testing frameworks, consider using [utest](http://lib.haxe.org/p/utest/) or [munit](http://lib.haxe.org/p/munit/).
 
+## haxe.remoting removal
+
+The classes in haxe.remoting have been removed. They are still available from the hx3compat library.
+
 ## List to Array
 
 Some occurrences of `List` in the standard library have been replaced with `Array`. This might require some small changes in user code.

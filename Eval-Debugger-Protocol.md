@@ -26,11 +26,9 @@ The protocol is based on the [JSON-RPC 2.0](http://www.jsonrpc.org/specification
 
 Name: `setBreakpoint`
 
-Params: `{file:String, line:Int, ?column:Int}`. Line and column are 1-based. If column is omitted, the interpreter will stop at the first expression on given line.
+Params: `{file:String, line:Int, ?column:Int, ?condition:String}`. Line and column are 1-based. If column is omitted, the interpreter will stop at the first expression on given line. If condition is set, the interpreter will stop only if it evaluates to `true`.
 
 Result: `{id:Int}`. Returns `id` of a created breakpoint.
-
-*[ebishton: We will very quickly need a way to set conditions on breakpoints as well. ]*
 
 ### Remove breakpoint
 
@@ -53,6 +51,16 @@ Result: `Array<{id:Int}>` (array of the breakpoint ids in the same order as in t
 This command replaces all breakpoints for a given file in a single command, clearing all old breakpoints and setting new ones with given coordinates. So, to clear breakpoints for a file, one should pass empty array.
 
 This is useful for editors that manage breakpoint lists themselves, like VS Code.
+
+### Set function breakpoints
+
+Name: `setFunctionBreakpoints`
+
+Argument: `[{breakpoint:{name:String}}]`
+
+This command clears the current function breakpoints and replaces them with the ones described in the argument. The name is expected to have the form `Type.field` or `package.Type.field`. While such a breakpoint is active, execution will stop whenever the function denoted by the argument is entered.
+
+Result: same as `setBreakpoints`
 
 ### Continue
 
@@ -112,8 +120,6 @@ typedef StackFrameInfo = {
 	var artificial:Bool;
 }
 ```
-
-*[ebishton: Need a mechanism for continuance when the array (or even a single frame) exceeds the maximum packet size. ]*
 
 *[ebishton: Also need to deal with incorrect state.  For example, a stack is requested but the app/thread is not stopped. ]*
 
@@ -175,7 +181,6 @@ typedef VarInfo = {
 	var access:String;
 }
 ```
-*[ebishton: Again, we need some mechanism for packet overflow.]*
 
 ### Get the inner structure of a variable
 
@@ -187,6 +192,16 @@ Result: `Array<VarInfo>`. Array of variable info objects with the structure desc
 
 This effectively allows getting the inner structure of a local variable at any level by supplying proper path.
 
+### Evaluate
+
+Name: `evaluate`
+
+Argument: `{expr:String}`
+
+Result: `VarInfo`. Object describing the evaluated value.
+
+Parses the provided expression and interprets it as a value. If successful, a string representation of that value is returned.
+
 ### Set value
 
 Name: `setVariable`
@@ -194,6 +209,36 @@ Name: `setVariable`
 Argument: `{expr:String, value:String}`, where `expr` is an expression pointing to a specific variable as returned in the `access` field of the `VarInfo` object described above, and `value` is a value expression supported by Haxe.
 
 Result: `VarInfo`. Object describing this variable after the successful change.
+
+### Completion
+
+Name: `getCompletion`
+
+Argument: `{text:String, column:String}`
+
+Result: `Array<{label:String, kind:String, ?start:Int}>`
+
+Parses the given text while assuming that the display position is at the given column. If successful, the expression is converted to a value (like in `evaluate`) and the output is a list of information applicable to the value:
+
+* For identifiers, a list of all available identifiers is returned.
+* For dot access completion (`expr.|`), a list of available fields is returned.
+* In an array access expression (`expr[|]`), the available indices are returned.
+
+If the expression cannot be parsed, an error `"No completion point found"` is returned. If it can be parsed, but there is no meaningful information for the resulting value available, an empty array is returned.
+
+### Set exception options
+
+Name: `setExceptionOptions`
+
+Argument: `Array<String>`
+
+Result: `null`
+
+Sets the options for how to handle exceptions:
+
+* If the argument contains `"all"`, then all exceptions cause execution to halt.
+* Otherwise, if the argument contains `"uncaught"`, only exceptions which are not caught cause execution to halt.
+* Otherwise exceptions do not halt execution.
 
 ## Events
 

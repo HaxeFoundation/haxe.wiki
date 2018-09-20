@@ -22,7 +22,9 @@ The protocol is based on the [JSON-RPC 2.0](http://www.jsonrpc.org/specification
 
 *[ebishton: We are also missing thread commands: list.  We can probably resist adding others by putting adding thread IDs to the other commands (like Get stack trace, continue, step, etc.). ]*
 
-### Set breakpoint
+### Breakpoints
+
+#### Set breakpoint
 
 Name: `setBreakpoint`
 
@@ -30,7 +32,7 @@ Params: `{file:String, line:Int, ?column:Int, ?condition:String}`. Line and colu
 
 Result: `{id:Int}`. Returns `id` of a created breakpoint.
 
-### Remove breakpoint
+#### Remove breakpoint
 
 Name: `removeBreakpoint`
 
@@ -40,7 +42,7 @@ Result: `null`
 
 *[ebishton: Need a "list breakpoints" command.]*
 
-### Set breakpoints for file
+#### Set breakpoints for file
 
 Name: `setBreakpoints`
 
@@ -52,7 +54,7 @@ This command replaces all breakpoints for a given file in a single command, clea
 
 This is useful for editors that manage breakpoint lists themselves, like VS Code.
 
-### Set function breakpoints
+#### Set function breakpoints
 
 Name: `setFunctionBreakpoints`
 
@@ -62,7 +64,9 @@ This command clears the current function breakpoints and replaces them with the 
 
 Result: same as `setBreakpoints`
 
-### Continue
+### Stepping
+
+#### Continue
 
 Name: `continue`
 
@@ -70,7 +74,7 @@ Argument: none
 
 Result: `null`
 
-### Step over (next)
+#### Step over (next)
 
 Name: `next`
 
@@ -80,7 +84,7 @@ Result: `null`
 
 *[ebishton: Perhaps the result from step over/in/out should include the top if the stack, given that each step is implicitly a breakpoint, and the first thing that any GUI is going to do is request the stack state and the top frame. ]*
 
-### Step in
+#### Step in
 
 Name: `stepIn`
 
@@ -88,7 +92,7 @@ Argument: none
 
 Result: `null`
 
-### Step out
+#### Step out
 
 Name: `stepOut`
 
@@ -100,7 +104,9 @@ Result: `null`
 
 *[ebishton: Maybe "kill" and "restart" commands? ]*
 
-### Get stacktrace
+### Stack & scope information
+
+#### Get stacktrace
 
 Name: `stackTrace`
 
@@ -123,7 +129,7 @@ typedef StackFrameInfo = {
 
 *[ebishton: Also need to deal with incorrect state.  For example, a stack is requested but the app/thread is not stopped. ]*
 
-### Switch current frame
+#### Switch current frame
 
 Name: `switchFrame`
 
@@ -135,7 +141,7 @@ When *stop* happens, the debugger is always at frame `0`, so explicit switching 
 
 *[ebishton: I'm not sure why the debug server needs to track this state.  The GUI/CLI can keep track of this by itself.  If a particular stack frame is needed in order to inspect variables, then I would expect that frame ID to be included in the "evaluate expression" command.  Oh, yeah.  We need one of those, too. ]*
 
-### Get variable scopes
+#### Get variable scopes
 
 Name: `getScopes`
 
@@ -157,7 +163,7 @@ typedef ScopeInfo = {
 
 Scopes are created by the eval interpreter for each function and block expression. This function returns only ones containing variables.
 
-### Get scope variables
+#### Get scope variables
 
 Name: `getScopeVariables`
 
@@ -182,7 +188,7 @@ typedef VarInfo = {
 }
 ```
 
-### Get the inner structure of a variable
+#### Get the inner structure of a variable
 
 Name: `getStructure`
 
@@ -192,7 +198,9 @@ Result: `Array<VarInfo>`. Array of variable info objects with the structure desc
 
 This effectively allows getting the inner structure of a local variable at any level by supplying proper path.
 
-### Evaluate
+### Values
+
+#### Evaluate
 
 Name: `evaluate`
 
@@ -202,7 +210,7 @@ Result: `VarInfo`. Object describing the evaluated value.
 
 Parses the provided expression and interprets it as a value. If successful, a string representation of that value is returned.
 
-### Set value
+#### Set value
 
 Name: `setVariable`
 
@@ -210,7 +218,7 @@ Argument: `{expr:String, value:String}`, where `expr` is an expression pointing 
 
 Result: `VarInfo`. Object describing this variable after the successful change.
 
-### Completion
+#### Completion
 
 Name: `getCompletion`
 
@@ -226,7 +234,9 @@ Parses the given text while assuming that the display position is at the given c
 
 If the expression cannot be parsed, an error `"No completion point found"` is returned. If it can be parsed, but there is no meaningful information for the resulting value available, an empty array is returned.
 
-### Set exception options
+### Misc
+
+#### Set exception options
 
 Name: `setExceptionOptions`
 

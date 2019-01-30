@@ -65,3 +65,7 @@ enum abstract E(String) {
 `extern inline function f(...) {}`
 
 # Removed `implements Dynamic`
+
+# Changed syntax for type parameters constraints
+was `function method<T:(Class1, Class2)>(v:T)`
+now `function method<T:Class1 & Class2>(v:T)`

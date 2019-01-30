@@ -38,6 +38,10 @@
 
 `var a = <hi/>` (to be processed as `@:markup "<hi/>"`)
 
+# Syntax for optional fields in "full" anon structs notation
+
+`{ var ?f:Int; }`
+
 # Enum abstract without `@:`
 
 `enum abstract E(T) {}`
@@ -57,8 +61,6 @@ enum abstract E(String) {
   var B; // "B"
 }
 ```
-
-
 
 # Extern fields without `@:`
 

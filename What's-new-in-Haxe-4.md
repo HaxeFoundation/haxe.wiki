@@ -42,4 +42,8 @@
 
 `enum abstract E {}`
 
+# Extern fields without `@:`
+
+`extern inline function f(...) {}`
+
 # Removed `implements Dynamic`

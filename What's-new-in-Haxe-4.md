@@ -66,6 +66,10 @@ enum abstract E(String) {
 
 # Removed `implements Dynamic`
 
-# Changed syntax for type parameters constraints
-was `function method<T:(Class1, Class2)>(v:T)`
-now `function method<T:Class1 & Class2>(v:T)`
+# Added "type intersection" syntax
+
+`A & B` (currently only for structures and type param constraints)
+
+# Removed comma-separated type param constraints syntax
+
+`C<T:(A,B)>` now should be `C<T:A&B>`

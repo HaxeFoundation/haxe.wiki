@@ -18,6 +18,10 @@
 
 `"人".length == 1`
 
+# Eval
+
+faster interpreter -> faster macros and scripts
+
 # Call-site inlining
 
 `inline f()`

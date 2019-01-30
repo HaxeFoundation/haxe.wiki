@@ -40,7 +40,25 @@
 
 # Enum abstract without `@:`
 
-`enum abstract E {}`
+`enum abstract E(T) {}`
+
+# Auto-numbering for enum abstracts
+
+```
+enum abstract E(Int) {
+  var A; // 0
+  var B; // 1
+}
+```
+
+```
+enum abstract E(String) {
+  var A; // "A"
+  var B; // "B"
+}
+```
+
+
 
 # Extern fields without `@:`
 

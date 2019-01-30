@@ -1,0 +1,45 @@
+# New function type (now with argument names)
+
+`(a:Int, b:String)->Bool`
+
+# Arrow functions (aka short lambdas)
+
+`(a,b)->c`
+
+# Null-safety (experimental opt-in)
+
+`@:nullSafety`
+
+# Final fields and locals
+
+`final a = 5` (can't mutate)
+
+# Unicode
+
+`"人".length == 1`
+
+# Call-site inlining
+
+`inline f()`
+
+# Auto-"using" for types
+
+`@:using(MyEnumTools) enum MyEnum {}`
+
+# Abstract "resolved" field set support
+
+`@:op(a.b) function(field:String, value:Int):Int` (is that right?)
+
+# Key-value iterators
+
+`for (k => v in m) {}`
+
+# Inline XMLs
+
+`var a = <hi/>` (to be processed as `@:markup "<hi/>"`)
+
+# Enum abstract without `@:`
+
+`enum abstract E {}`
+
+# Removed `implements Dynamic`

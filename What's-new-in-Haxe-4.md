@@ -66,6 +66,8 @@ enum abstract E(String) {
 
 # Removed `implements Dynamic`
 
+Use custom abstracts if you need something like that
+
 # Added "type intersection" syntax
 
 `A & B` (currently only for structures and type param constraints)

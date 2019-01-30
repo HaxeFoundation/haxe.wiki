@@ -81,3 +81,5 @@ Use custom abstracts if you need something like that
 # Removed comma-separated type param constraints syntax
 
 `C<T:(A,B)>` now should be `C<T:A&B>`
+
+# Reworked command-line arguments and help message

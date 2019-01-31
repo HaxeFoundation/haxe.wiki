@@ -31,6 +31,7 @@ Example: `(a, b) -> a + b`
 # Eval
 
 faster interpreter -> faster macros and scripts
+debugging support \o/
 
 # HashLink
 

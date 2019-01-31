@@ -22,6 +22,10 @@
 
 faster interpreter -> faster macros and scripts
 
+# HashLink
+
+bytecode and C, run-time fully conforming to haxe "spec"
+
 # Call-site inlining
 
 `inline f()`

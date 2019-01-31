@@ -1,10 +1,12 @@
-# New function type (now with argument names)
+# New function type syntax
 
 We're introducing the new syntax for specifying function types, now with clear separation of arguments from the return type and with support for argument names, which is very helpful for code self-documenting and better IDE support.
 
 Example: `(name:String, age:Int)->Bool`
 
 [Evolution proposal](https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0003-new-function-type.md)
+
+Note that the old syntax is still supported, but the new one is preferable.
 
 # Arrow functions (aka short lambdas)
 

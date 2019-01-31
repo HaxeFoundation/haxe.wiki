@@ -8,9 +8,13 @@ Example: `(name:String, age:Int)->Bool`
 
 Note that the old syntax is still supported, but the new one is preferable.
 
-# Arrow functions (aka short lambdas)
+# Arrow function syntax
 
-`(a,b)->c`
+Haxe now finally has the long-awaited arrow function syntax (a.k.a. short lambdas)! This is useful for code that has a lot of "short-and-sweet" callback functions, especially for the code written in the functional paradigm or the code that has to deal with asynchronous operations.
+
+Example: `(a, b) -> a + b`
+
+[Evolution proposal](https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0002-arrow-functions.md)
 
 # Null-safety (experimental opt-in)
 

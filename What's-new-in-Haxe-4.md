@@ -100,6 +100,8 @@ Use custom abstracts if you need something like that
 
 more features, json-based, currently undocumented, implemented in haxe language server and used in vshaxe
 
+https://github.com/vshaxe/vshaxe/wiki/What%27s-New-in-2.0.0
+
 # Reworked command-line arguments and help message
 
 # Re-generated HTML externs

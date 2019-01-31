@@ -86,6 +86,11 @@ Use custom abstracts if you need something like that
 
 `C<T:(A,B)>` now should be `C<T:A&B>`
 
+# New IDE services protocol
+
+more features, json-based, currently undocumented, implemented in haxe language server and used in vshaxe
+
 # Reworked command-line arguments and help message
 
 # Re-generated HTML externs
+

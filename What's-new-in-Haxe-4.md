@@ -4,7 +4,7 @@ We're introducing the new syntax for specifying function types, now with clear s
 
 Example: `(name:String, age:Int)->Bool`
 
-[Evolution proposal](https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0003-new-function-type.md)
+[Evolution proposal](https://github.com/HaxeFoundation/haxe-evolution/pull/23)
 
 Note that the old syntax is still supported, but the new one is preferable.
 
@@ -14,7 +14,7 @@ Haxe now finally has the long-awaited arrow function syntax (a.k.a. short lambda
 
 Example: `(a, b) -> a + b`
 
-[Evolution proposal](https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0002-arrow-functions.md)
+[Evolution proposal](https://github.com/HaxeFoundation/haxe-evolution/pull/8)
 
 # Null-safety (experimental opt-in)
 

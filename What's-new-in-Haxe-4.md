@@ -2,7 +2,11 @@
 
 We're introducing the new syntax for specifying function types, now with clear separation of arguments from the return type and with support for argument names, which is very helpful for code self-documenting and better IDE support.
 
-Example: `(name:String, age:Int)->Bool`
+Example:
+
+```haxe
+(name:String, age:Int)->Bool
+```
 
 [Evolution proposal](https://github.com/HaxeFoundation/haxe-evolution/pull/23)
 
@@ -12,21 +16,32 @@ Note that the old syntax is still supported, but the new one is preferable.
 
 Haxe now finally has the long-awaited arrow function syntax (a.k.a. short lambdas)! This is useful for code that has a lot of "short-and-sweet" callback functions, especially for the code written in the functional paradigm or the code that has to deal with asynchronous operations.
 
-Example: `(a, b) -> a + b`
+Example:
+
+```haxe
+(a, b) -> a + b
+```
 
 [Evolution proposal](https://github.com/HaxeFoundation/haxe-evolution/pull/8)
 
 # Null-safety (experimental opt-in)
 
-`@:nullSafety`
+```haxe
+@:nullSafety
+```
 
 # Final fields and locals
 
-`final a = 5` (can't mutate)
+```haxe
+final a = 5
+```
+(can't mutate)
 
 # Unicode
 
-`"人".length == 1`
+```haxe
+"人".length == 1
+```
 
 # Eval
 
@@ -39,19 +54,29 @@ bytecode and C, run-time fully conforming to haxe "spec"
 
 # Call-site inlining
 
-`inline f()`
+```haxe
+inline f()
+```
 
 # Auto-"using" for types
 
-`@:using(MyEnumTools) enum MyEnum {}`
+```haxe
+@:using(MyEnumTools) enum MyEnum {}
+```
 
 # Abstract "resolved" field set support
 
-`@:op(a.b) function(field:String, value:Int):Int` (is that right?)
+```haxe
+@:op(a.b) function(field:String, value:Int):Int
+```
+
+(is that right?)
 
 # Key-value iterators
 
-`for (k => v in m) {}`
+```haxe
+for (k => v in m) {}
+```
 
 # Inline XMLs
 
@@ -59,22 +84,26 @@ bytecode and C, run-time fully conforming to haxe "spec"
 
 # Syntax for optional fields in "full" anon structs notation
 
-`{ var ?f:Int; }`
+```haxe
+{ var ?f:Int; }
+```
 
 # Enum abstract without `@:`
 
-`enum abstract E(T) {}`
+```haxe
+enum abstract E(T) {}
+```
 
 # Auto-numbering for enum abstracts
 
-```
+```haxe
 enum abstract E(Int) {
   var A; // 0
   var B; // 1
 }
 ```
 
-```
+```haxe
 enum abstract E(String) {
   var A; // "A"
   var B; // "B"
@@ -83,7 +112,9 @@ enum abstract E(String) {
 
 # Extern fields without `@:`
 
-`extern inline function f(...) {}`
+```haxe
+extern inline function f(...) {}
+```
 
 # Removed `implements Dynamic`
 
@@ -96,6 +127,12 @@ Use custom abstracts if you need something like that
 # Removed comma-separated type param constraints syntax
 
 `C<T:(A,B)>` now should be `C<T:A&B>`
+
+# Empty `Map` literals
+
+```haxe
+var map:Map<Int, String> = [];
+```
 
 # New IDE services protocol
 

@@ -37,6 +37,13 @@ final a = 5
 ```
 (can't mutate)
 
+# Final classes / interfaces without `@:`
+
+```haxe
+final class Foo {}
+final interface Bar {}
+```
+
 # Unicode
 
 ```haxe

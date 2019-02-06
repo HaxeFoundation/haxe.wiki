@@ -141,6 +141,13 @@ Use custom abstracts if you need something like that
 var map:Map<Int, String> = [];
 ```
 
+# `haxe.ds.ReadOnlyArray`
+
+```haxe
+var a:haxe.ds.ReadOnlyArray<Int> = [1, 2, 3];
+a.push(4); // haxe.ds.ReadOnlyArray<Int> has no field push
+```
+
 # New IDE services protocol
 
 more features, json-based, currently undocumented, implemented in haxe language server and used in vshaxe

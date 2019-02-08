@@ -81,9 +81,15 @@ inline f()
 
 # Key-value iterators
 
+The `for` loop syntax now supports iteration over key+value pairs with a new syntax:
+
 ```haxe
-for (k => v in m) {}
+for (key => value in collection) {}
 ```
+
+User-defined structures can support this by conforming to the new [KeyValueIterable](https://api.haxe.org/v/development/KeyValueIterable.html) protocol.
+
+[Evolution proposal](https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0006-key-value-iter.md)
 
 # Inline XML syntax
 

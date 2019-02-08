@@ -104,8 +104,26 @@ var a = <hi/>;
 This will be available for macro processing as `@:markup "<hi/>"`.
 XML strings are supposed to be parsed with a custom parser.
 
-Simple example to convert XML to string with a macro function:
-http://try-haxe.mrcdk.com/#19734
+Simple example to convert inline XML to a string with a macro function:
+
+```haxe
+class Test {
+  static function main() {
+    var dom = jsx(<hi/>);
+    trace(dom);
+  }
+  static macro function jsx(expr) {
+    return switch expr.expr {
+      case EMeta({name: ":markup"}, {expr: EConst(CString(s))}):
+      	macro $v{"XML MARKUP: " + s};
+      case _:
+        throw new haxe.macro.Expr.Error("not an xml literal", expr.pos);
+    }
+  }
+}
+```
+
+A more complete example of parsing JSX-like syntax in @ncannasse's DOMKit: https://github.com/ncannasse/domkit/blob/master/domkit/MarkupParser.hx
 
 # Syntax for optional fields in "full" anon structs notation
 

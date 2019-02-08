@@ -107,11 +107,23 @@ class Main {
 
 # Abstract "resolved" field set support
 
-```haxe
-@:op(a.b) function(field:String, value:Int):Int
-```
+Abstract types now support the "set" version of `@:op(a.b)` operator functions (aka "resolve")
 
-(is that right?)
+```haxe
+abstract DotAccess<T>(Map<String,T>) {
+	public function new() {
+		this = new Map();
+	}
+
+	@:op(a.b) function get(field:String):T {
+		return this[field];
+	}
+
+	@:op(a.b) function set(field:String, value:T):T {
+		return this[field] = value;
+	}
+}
+```
 
 # Key-value iterators
 

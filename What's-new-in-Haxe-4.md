@@ -57,7 +57,7 @@ debugging support \o/
 
 # HashLink
 
-bytecode and C, run-time fully conforming to haxe "spec"
+Haxe 4 goes with [HashLink](https://hashlink.haxe.org/) - the new high-performance run-time developed specifically for Haxe, featuring bytecode+JIT and C output, simple C interop and access to low-level numeric types and pointers.
 
 # Call-site inlining
 

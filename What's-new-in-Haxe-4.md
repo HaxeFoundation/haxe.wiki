@@ -61,9 +61,14 @@ bytecode and C, run-time fully conforming to haxe "spec"
 
 # Call-site inlining
 
+It's now possible to inline function calls and inlineable class instantiations by specifying `inline` keyword before call/new expression:
+
 ```haxe
 inline f()
+inline new Obj()
 ```
+
+[Evolution proposal](https://github.com/HaxeFoundation/haxe-evolution/pull/45)
 
 # Auto-"using" for types
 

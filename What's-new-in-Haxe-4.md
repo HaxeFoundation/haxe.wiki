@@ -85,9 +85,14 @@ inline f()
 for (k => v in m) {}
 ```
 
-# Inline XMLs
+# Inline XML syntax
 
 `var a = <hi/>` (to be processed as `@:markup "<hi/>"`)
+
+The XML string is supposed to be parsed with a custom parser at macro time. 
+
+Simple example to convert XML to string with a macro function:
+http://try-haxe.mrcdk.com/#19734
 
 # Syntax for optional fields in "full" anon structs notation
 

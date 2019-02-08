@@ -211,7 +211,8 @@ extern inline function f(...) {}
 
 # Removed `implements Dynamic`
 
-Use custom abstracts if you need something like that
+Use custom abstracts if you need something like that.
+Still available for extern classes.
 
 # Added "type intersection" syntax
 

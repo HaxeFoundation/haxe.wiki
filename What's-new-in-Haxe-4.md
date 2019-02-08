@@ -72,8 +72,37 @@ inline new Obj()
 
 # Auto-"using" for types
 
+It's now possible to enable [static extensions (a.k.a. `using`)](https://haxe.org/manual/lf-static-extension.html) for a type at that type's declaration place. This is particularly useful for adding additional methods for `enum` types, for example:
+
 ```haxe
-@:using(MyEnumTools) enum MyEnum {}
+@:using(Outcome.OutcomeTools)
+enum Outcome<T> {
+	Success(value:T);
+	Failure(error:String);
+}
+
+class OutcomeTools {
+	public static function sure<T>(outcome:Outcome<T>):T {
+		switch outcome {
+			case Success(value): return value;
+			case Failure(error): throw error;
+		}
+	}
+}
+```
+
+The static extension methods from `OutcomeTools` can then be used without adding explicit `using Outcome.OutcomeTools;` statement:
+
+```haxe
+class Main {
+	static function main() {
+		var outcome = load();
+		outcome.sure();
+	}
+	static function load():Outcome<String> {
+		return Success("Done!");
+	}
+}
 ```
 
 # Abstract "resolved" field set support

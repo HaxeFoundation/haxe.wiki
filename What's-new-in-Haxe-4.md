@@ -174,8 +174,11 @@ A more complete example of parsing JSX-like syntax in @ncannasse's DOMKit: https
 
 # Syntax for optional fields in "full" anon structs notation
 
+Optional fields in structure types defined in the "full" notation can now also be marked as such with `?`, just like in the short notation. Previously one had to use `@:optional` metadata which didn't look good and was error-prone.
+
 ```haxe
-{ var ?f:Int; }
+{ ?f:Int } // short notation
+{ var ?f:Int; } // full notation
 ```
 
 # Enum abstract without `@:`

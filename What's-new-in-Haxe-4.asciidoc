@@ -123,6 +123,12 @@ abstract DotAccess<T>(Map<String,T>) {
 		return this[field] = value;
 	}
 }
+
+...
+
+var d = new DotAccess();
+d.hello = 5;
+trace(d.hello);
 ```
 
 # Key-value iterators

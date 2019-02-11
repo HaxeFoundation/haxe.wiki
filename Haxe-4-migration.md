@@ -7,3 +7,5 @@ Also `extern with body not allowed error`
 # Syntax modernization
 
 Function types, arrow functions, extern/final keywords, enum abstract, etc.
+
+Old-style setters and getters no longer allowed.

@@ -257,3 +257,8 @@ https://github.com/vshaxe/vshaxe/wiki/What%27s-New-in-2.0.0
 
 # Re-generated HTML externs
 
+We updated our externs for Web APIs (`js.html`) to the latest definitions, fixing bugs and adding missing APIs.
+
+# Kudos
+
+@ncannasse, @Simn, @hughsando, @markknol, @Gama11, @haxiomic, @RealyUniqueName, @nadako

@@ -52,8 +52,9 @@ final interface Bar {}
 
 # Eval
 
-faster interpreter -> faster macros and
-[debugging support](https://github.com/vshaxe/vshaxe/wiki/Debugging) \o/
+Haxe built-in interpreter was rewritten from scratch and now is known as [Eval](https://haxe.org/blog/eval/). It is much faster and robust than the old one, meaning that macro and script execution just got faster!
+
+Besides speed, the `eval` target has support for interactive debugging, currently available in our [VSCode Haxe extension](https://github.com/vshaxe/vshaxe/wiki/Debugging).
 
 # HashLink
 

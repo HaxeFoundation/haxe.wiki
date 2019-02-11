@@ -235,6 +235,18 @@ var a:haxe.ds.ReadOnlyArray<Int> = [1, 2, 3];
 a.push(4); // haxe.ds.ReadOnlyArray<Int> has no field push
 ```
 
+# Namespaced metadata
+
+Metadata names now can have dots as identifier separators, allowing for more organized and clean metadata naming.
+
+```haxe
+@:prefix.name function() {...}
+```
+
+[Related issue](https://github.com/HaxeFoundation/haxe/issues/3959)
+
+In future, we might use that feature to re-organize compiler metadata ([discussion](https://github.com/HaxeFoundation/haxe/issues/7772)).
+
 # New IDE services protocol
 
 more features, json-based, currently undocumented, implemented in haxe language server and used in vshaxe

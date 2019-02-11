@@ -28,7 +28,7 @@ Example:
 
 Custom property accessors (using function names), which were deprecated 3.x releases have been removed.  Instead, use `set`, and `get` for property declarations.
 
-Old-style example:
+Old-style (3.X era) example:
 ```haxe
 class Test {
   

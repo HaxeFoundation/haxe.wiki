@@ -52,8 +52,8 @@ final interface Bar {}
 
 # Eval
 
-faster interpreter -> faster macros and scripts
-debugging support \o/
+faster interpreter -> faster macros and
+[debugging support](https://github.com/vshaxe/vshaxe/wiki/Debugging) \o/
 
 # HashLink
 

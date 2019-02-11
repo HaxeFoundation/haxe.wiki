@@ -24,6 +24,44 @@ Example:
 
 [Evolution proposal](https://github.com/HaxeFoundation/haxe-evolution/pull/8)
 
+# Custom property accessor is no longer supported.
+
+Custom property accessors (names), which were deprecated in later 3.x releases have been removed.  Instead, use `set`, and `get` for property declarations.
+
+Old-style example:
+```haxe
+class Test {
+  
+  @:isVar var myvar(getVar, setVar) : String = "Something";
+  
+  static function main() {
+    trace (new Test().getVar());
+  }
+  
+  public function new() {}
+  
+  public function getVar() : String { return myvar; }
+  public function setVar(s:String) : String { return myvar = s;}
+}
+```
+
+Change the property accessor types to `(set, get)`, and use the standard getter/setter names composed of the prefix `get_` or `set_` followed by the property name:
+```haxe
+class Test {
+  
+  @:isVar var myvar(get, set) : String = "Something";
+  
+  static function main() {
+    trace (new Test().get_myvar());
+  }
+  
+  public function new() {}
+  
+  public function get_myvar() : String { return myvar; }
+  public function set_myvar(s:String) : String { return myvar = s; }
+}
+```
+
 # Null-safety (experimental opt-in)
 
 ```haxe

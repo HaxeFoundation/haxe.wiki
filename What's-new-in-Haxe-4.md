@@ -26,22 +26,22 @@ Example:
 
 # Custom property accessor is no longer supported.
 
-Custom property accessors (names), which were deprecated in later 3.x releases have been removed.  Instead, use `set`, and `get` for property declarations.
+Custom property accessors (using function names), which were deprecated 3.x releases have been removed.  Instead, use `set`, and `get` for property declarations.
 
 Old-style example:
 ```haxe
 class Test {
   
-  @:isVar var myvar(getVar, setVar) : String = "Something";
+  @:isVar var myvar(get_var, set_var) : String = "Something";
   
   static function main() {
-    trace (new Test().getVar());
+    trace (new Test().get_var());
   }
   
   public function new() {}
   
-  public function getVar() : String { return myvar; }
-  public function setVar(s:String) : String { return myvar = s;}
+  public function get_var() : String { return myvar; }
+  public function set_var(s:String) : String { return myvar = s;}
 }
 ```
 

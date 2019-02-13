@@ -220,6 +220,10 @@ Optional fields in structure types defined in the "full" notation can now also b
 { var ?f:Int; } // full notation
 ```
 
+# Enum values can be function argument default values
+
+Allowed only for enum values without arguments ([related issue](https://github.com/HaxeFoundation/haxe/issues/4287)).
+
 # Enum abstract without `@:`
 
 ```haxe
@@ -293,6 +297,8 @@ more features, json-based, currently undocumented, implemented in haxe language 
 https://github.com/vshaxe/vshaxe/wiki/What%27s-New-in-2.0.0
 
 # Reworked command-line arguments and help message
+
+[Related pull request](https://github.com/HaxeFoundation/haxe/pull/6862)
 
 # Re-generated HTML externs
 

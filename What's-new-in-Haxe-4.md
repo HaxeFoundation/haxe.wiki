@@ -209,7 +209,9 @@ class Test {
 }
 ```
 
-A more complete example of parsing JSX-like syntax in @ncannasse's DOMKit: https://github.com/ncannasse/domkit/blob/master/domkit/MarkupParser.hx
+More complete examples of parsing JSX-like syntax:
+ - in @ncannasse's DOMKit: https://github.com/ncannasse/domkit/blob/master/domkit/MarkupParser.hx
+ - in @back2dos's tink_hxx: https://github.com/haxetink/tink_hxx/blob/master/src/tink/hxx/Parser.hx
 
 # Syntax for optional fields in "full" anon structs notation
 

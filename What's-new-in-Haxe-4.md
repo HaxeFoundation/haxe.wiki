@@ -277,6 +277,9 @@ Still available for extern classes.
 
 `A & B` (currently only for structures and type param constraints)
 
+- [HXP-0004](https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0004-intersection-types.md#intersection-types)
+- [Discussion](https://github.com/HaxeFoundation/haxe-evolution/pull/46)
+
 # Removed comma-separated type param constraints syntax
 
 `C<T:(A,B)>` now should be `C<T:A&B>`

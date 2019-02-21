@@ -68,7 +68,14 @@ class Test {
 
 ```haxe
 @:nullSafety
-class NullCheckedType { ... }
+class Main {
+	static var a:Array<Int>; // Null safety: Field "a" is not nullable thus should have an initial value.
+	
+	@:nullSafety(Off)
+	static var b:Array<Int>;
+
+	static function main() {}
+}
 ```
 
 Or in HXML:

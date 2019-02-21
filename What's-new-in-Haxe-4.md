@@ -8,7 +8,8 @@ Example:
 (name:String, age:Int)->Bool
 ```
 
-[Evolution proposal](https://github.com/HaxeFoundation/haxe-evolution/pull/23)
+- [HXP-0003](https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0003-new-function-type.md#new-function-type-syntax)
+- [Discussion](https://github.com/HaxeFoundation/haxe-evolution/pull/23)
 
 Note that the old syntax is still supported, but the new one is preferable.
 
@@ -22,7 +23,8 @@ Example:
 (a, b) -> a + b
 ```
 
-[Evolution proposal](https://github.com/HaxeFoundation/haxe-evolution/pull/8)
+- [HXP-0002](https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0002-arrow-functions.md#arrow-functions)
+- [Discussion](https://github.com/HaxeFoundation/haxe-evolution/pull/8)
 
 # Custom property accessor is no longer supported.
 
@@ -66,6 +68,13 @@ class Test {
 
 ```haxe
 @:nullSafety
+class NullCheckedType { ... }
+```
+
+Or in HXML:
+
+```hxml
+--macro nullSafety('package.to.null.check')
 ```
 
 # Final fields and locals
@@ -107,7 +116,8 @@ inline f()
 inline new Obj()
 ```
 
-[Evolution proposal](https://github.com/HaxeFoundation/haxe-evolution/pull/45)
+- [HXP-0009](https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0009-inline-calls.md#inlining-functions-at-call-location)
+- [Discussion](https://github.com/HaxeFoundation/haxe-evolution/pull/45)
 
 # Auto-"using" for types
 
@@ -180,17 +190,18 @@ for (key => value in collection) {}
 
 User-defined structures can support this by conforming to the new [KeyValueIterable](https://api.haxe.org/v/development/KeyValueIterable.html) protocol.
 
-[Evolution proposal](https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0006-key-value-iter.md)
+- [HXP-0005](https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0005-key-value-iter.md#key--value-iteration-syntax)
+- [Discussion](https://github.com/HaxeFoundation/haxe-evolution/pull/37)
 
-# Inline XML syntax
+# Inline Markup
 
 ```haxe
 var a = <hi/>;
 ``` 
 This will be available for macro processing as `@:markup "<hi/>"`.
-XML strings are supposed to be parsed with a custom parser.
+Markup strings are supposed to be parsed with a custom parser.
 
-Simple example to convert inline XML to a string with a macro function:
+Simple example to convert inline markup to a string with a macro function:
 
 ```haxe
 class Test {
@@ -208,6 +219,9 @@ class Test {
   }
 }
 ```
+
+- [HXP-0006](https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0006-inline-markup.md#inline-markup)
+- [Discussion](https://github.com/HaxeFoundation/haxe-evolution/pull/26)
 
 More complete examples of parsing JSX-like syntax:
  - in @ncannasse's DOMKit: https://github.com/ncannasse/domkit/blob/master/domkit/MarkupParser.hx

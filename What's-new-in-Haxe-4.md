@@ -247,6 +247,10 @@ Optional fields in structure types defined in the "full" notation can now also b
 
 Allowed only for enum values without arguments ([related issue](https://github.com/HaxeFoundation/haxe/issues/4287)).
 
+```haxe
+function foo<T>(option:haxe.ds.Option<T> = None) {}
+```
+
 # Enum abstract without `@:`
 
 ```haxe

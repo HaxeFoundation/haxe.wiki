@@ -334,6 +334,31 @@ https://github.com/vshaxe/vshaxe/wiki/What%27s-New-in-2.0.0
 
 We updated our externs for Web APIs (`js.html`) to the latest definitions, fixing bugs and adding missing APIs.
 
+# Removed @:fakeEnum
+
+The `@:fakeEnum` meta on `extern enum` declaration was removed. In modern Haxe, `enum abstract` is a proper way to have enum-like behaviour for values that are not originally defined as Haxe enum.
+
+```haxe
+@:native("SomeClassWithStaticConsts")
+@:fakeEnum(String)
+extern enum SomeEnum {
+  A;
+  B;
+}
+```
+should be changed to
+```haxe
+@:native("SomeClassWithStaticConsts")
+extern enum abstract SomeEnum(String) {
+  var A;
+  var B;
+}
+```
+
+
+
+The `@:fakeEnum` feature was used mostly in Flash extern, which were reworked to use enum abstract instead.
+
 # Kudos
 
 @ncannasse, @Simn, @hughsando, @markknol, @Gama11, @haxiomic, @RealyUniqueName, @nadako

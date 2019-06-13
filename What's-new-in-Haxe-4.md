@@ -84,19 +84,29 @@ Or in HXML:
 --macro nullSafety('package.to.null.check')
 ```
 
-# Final fields and locals
+# Final 
+
+## fields and locals
 
 ```haxe
 final a = 5
 ```
-(can't mutate)
+(can't be mutated)
 
-# Final classes / interfaces without `@:`
+## Final functions
+
+```haxe
+final public function foo() { }
+```
+(can't be overridden)
+
+## Final classes / interfaces without `@:`
 
 ```haxe
 final class Foo {}
 final interface Bar {}
 ```
+(can't be extended)
 
 # Unicode
 

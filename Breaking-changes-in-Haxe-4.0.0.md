@@ -161,3 +161,7 @@ See https://github.com/HaxeFoundation/haxe/pull/7127
 
 1. Static extensions no longer resolve on an implicit `this` type. This was a little-known feature which could affect resolution order in some instances (related: https://github.com/HaxeFoundation/haxe/issues/6036)
 2. Static extensions no longer apply abstract field-casts. (https://github.com/HaxeFoundation/haxe/issues/5924)
+
+## Function expressions as "operands"
+
+The `function` expression no longer checks if it is used as an operand in cases such as `function() {} + 1`. This change was made to avoid syntactic ambiguities an some other issues, such as `function() {} (expression)` being treated as a call. If a function is meant to be used this way, it can be wrapped in parentheses: `(function() {}) + 1`

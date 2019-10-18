@@ -165,3 +165,72 @@ See https://github.com/HaxeFoundation/haxe/pull/7127
 ## Function expressions as "operands"
 
 The `function` expression no longer checks if it is used as an operand in cases such as `function() {} + 1`. This change was made to avoid syntactic ambiguities an some other issues, such as `function() {} (expression)` being treated as a call. If a function is meant to be used this way, it can be wrapped in parentheses: `(function() {}) + 1`
+
+## Signature of `EFunction` constructor of `haxe.macro.ExprDef` enum
+
+Signature of `EFunction` constructor of `haxe.macro.ExprDef` enum has been changed.
+
+In Haxe 3 it was `EFunction(name:Null<String>, f:Function)`.
+
+New signature is `EFunction(kind:Null<FunctionKind>, f:Function)`, where `FunctionKind` is the following enum:
+```haxe
+enum FunctionKind {
+    /** Anonymous function */
+    FAnonymous;
+    /** Named local function */
+    FNamed(name:String, ?inlined:Bool);
+    /** Arrow function */
+    FArrow;
+}
+```
+
+## Limitations to macro-generated identifiers
+
+In Haxe 3 using macros it was possible to generate any invalid identifier for a type, field or variable.
+
+Since Haxe 4 macro-generated identifiers are checked by the compiler to be valid identifiers.
+
+For a full definition of valid identifiers refer to https://haxe.org/manual/expression.html#define-identifier
+
+## String literals representation in syntax tree
+
+In Haxe 3 string literals were represented in abstract syntax tree as `EConst(CString(str:String))`.
+
+Since Haxe 4 `CString` constructor got second argument: `CString(str:String, ?kind:StringLiteralKind)` where `StringLiteralKind` allows to distinguish single-quoted and double-quoted strings:
+```haxe
+enum StringLiteralKind {
+  /** Strings enclosed in double quotes (e.g. "hello world") */
+  DoubleQuotes;
+  /** Strings enclosed in single quotes (e.g. 'hello world') */
+  SingleQuotes;
+}
+```
+
+## Abstract types as values
+
+Classes can be passed somewhere as a value of `Class<T>`. E.g. `var stringClass:Class<String> = String`.
+
+In Haxe 3.4 it was possible to pass abstract types as values too. E.g. `var v:Dynamic = MyAbstractType`.
+
+However that was a regression since 3.3.0-rc.1 because abstract types don't exist at runtime. Haxe 3.2.1 did not allow
+to use abstracts as values. A compile-time error was being emitted in such cases: "Cannot use abstract as value".
+
+In Haxe 4 that error is restored.
+
+## Cannot use Void as value
+
+Since Haxe 4 it's impossible to pass the result of a Void function somewhere.
+E.g. this was possible in Haxe 3:
+```haxe
+[1, 2, 3].map(function(i):Void { 
+  trace(i); 
+});
+```
+Since Haxe 4 such code causes an error: "Cannot use Void as value".
+
+Use for-loops instead:
+```haxe
+for(i in [1, 2, 3]) {
+  trace(i);
+}
+```

@@ -234,3 +234,22 @@ for(i in [1, 2, 3]) {
   trace(i);
 }
 ```
+
+## Native properties for Flash target
+
+The Flash property support was reworked in ([pull request](https://github.com/HaxeFoundation/haxe/pull/8241)). 
+
+It's now required to specify a proper Haxe property and its accessor functions in the extern class as well as mark it with the `@:flash.property` metadata:
+```haxe
+@:flash.property var enabled(get,set):Bool;
+private function get_enabled():Bool;
+private function set_enabled(v:Bool):Bool;
+```
+These accessor functions can be overriden just like normal Haxe functions:
+```haxe
+override function get_enabled():Bool {
+  var result = super.get_enabled();
+  return result;
+}
+```
+`@:setter(propertyName)` and `@:getter(propertyName)` are not needed anymore.

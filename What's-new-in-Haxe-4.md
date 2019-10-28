@@ -5,7 +5,20 @@ We're introducing the new syntax for specifying function types, now with clear s
 Example:
 
 ```haxe
-(name:String, age:Int)->Bool
+// no arguments
+() -> Void
+
+// single argument
+(name:String) -> Void
+
+// multiple (also, optional) arguments
+(name:String, ?age:Int) -> Void
+
+// unnamed arguments
+(Int, String) -> Bool
+
+// mixed arguments, why not
+(a:Int, ?String) -> Void
 ```
 
 - [HXP-0003](https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0003-new-function-type.md#new-function-type-syntax)
@@ -20,49 +33,21 @@ Haxe now finally has the long-awaited arrow function syntax (a.k.a. short lambda
 Example:
 
 ```haxe
+// no arguments
+() -> trace("Haxe is great!")
+// equivalent for `function() trace("Haxe is great!")`
+
+// multiple arguments
 (a, b) -> a + b
+// equivalent for `function(a, b) return a + b;`
+
+// explicit typing
+(a:Float, b:Int) -> a + b
+// equivalent for `function(a:Float, b:Int) return a + b;`
 ```
 
 - [HXP-0002](https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0002-arrow-functions.md#arrow-functions)
 - [Discussion](https://github.com/HaxeFoundation/haxe-evolution/pull/8)
-
-# Custom property accessor is no longer supported.
-
-Custom property accessors (using function names), which were deprecated 3.x releases have been removed.  Instead, use `set`, and `get` for property declarations.
-
-Old-style (3.X era) example:
-```haxe
-class Test {
-  
-  @:isVar var myvar(get_var, set_var) : String = "Something";
-  
-  static function main() {
-    trace (new Test().get_var());
-  }
-  
-  public function new() {}
-  
-  public function get_var() : String { return myvar; }
-  public function set_var(s:String) : String { return myvar = s;}
-}
-```
-
-Change the property accessor types to `(set, get)`, and use the standard getter/setter names composed of the prefix `get_` or `set_` followed by the property name:
-```haxe
-class Test {
-  
-  @:isVar var myvar(get, set) : String = "Something";
-  
-  static function main() {
-    trace (new Test().get_myvar());
-  }
-  
-  public function new() {}
-  
-  public function get_myvar() : String { return myvar; }
-  public function set_myvar(s:String) : String { return myvar = s; }
-}
-```
 
 # Null-safety (experimental opt-in)
 
@@ -136,67 +121,6 @@ inline new Obj()
 - [HXP-0009](https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0009-inline-calls.md#inlining-functions-at-call-location)
 - [Discussion](https://github.com/HaxeFoundation/haxe-evolution/pull/45)
 
-# Auto-"using" for types
-
-It's now possible to enable [static extensions (a.k.a. `using`)](https://haxe.org/manual/lf-static-extension.html) for a type at that type's declaration place. This is particularly useful for adding additional methods for `enum` types, for example:
-
-```haxe
-@:using(Outcome.OutcomeTools)
-enum Outcome<T> {
-	Success(value:T);
-	Failure(error:String);
-}
-
-class OutcomeTools {
-	public static function sure<T>(outcome:Outcome<T>):T {
-		switch outcome {
-			case Success(value): return value;
-			case Failure(error): throw error;
-		}
-	}
-}
-```
-
-The static extension methods from `OutcomeTools` can then be used without adding explicit `using Outcome.OutcomeTools;` statement:
-
-```haxe
-class Main {
-	static function main() {
-		var outcome = load();
-		outcome.sure();
-	}
-	static function load():Outcome<String> {
-		return Success("Done!");
-	}
-}
-```
-
-# Abstract "resolved" field set support
-
-Abstract types now support the "set" version of `@:op(a.b)` operator functions (aka "resolve")
-
-```haxe
-abstract DotAccess<T>(Map<String,T>) {
-	public function new() {
-		this = new Map();
-	}
-
-	@:op(a.b) function get(field:String):T {
-		return this[field];
-	}
-
-	@:op(a.b) function set(field:String, value:T):T {
-		return this[field] = value;
-	}
-}
-
-...
-
-var d = new DotAccess();
-d.hello = 5;
-trace(d.hello);
-```
-
 # Key-value iterators
 
 The `for` loop syntax now supports iteration over key+value pairs with a new syntax:
@@ -253,6 +177,41 @@ Optional fields in structure types defined in the "full" notation can now also b
 { var ?f:Int; } // full notation
 ```
 
+# Auto-"using" for types
+
+It's now possible to enable [static extensions (a.k.a. `using`)](https://haxe.org/manual/lf-static-extension.html) for a type at that type's declaration place. This is particularly useful for adding additional methods for `enum` types, for example:
+
+```haxe
+@:using(Outcome.OutcomeTools)
+enum Outcome<T> {
+	Success(value:T);
+	Failure(error:String);
+}
+
+class OutcomeTools {
+	public static function sure<T>(outcome:Outcome<T>):T {
+		switch outcome {
+			case Success(value): return value;
+			case Failure(error): throw error;
+		}
+	}
+}
+```
+
+The static extension methods from `OutcomeTools` can then be used without adding explicit `using Outcome.OutcomeTools;` statement:
+
+```haxe
+class Main {
+	static function main() {
+		var outcome = load();
+		outcome.sure();
+	}
+	static function load():Outcome<String> {
+		return Success("Done!");
+	}
+}
+```
+
 # Enum values can be function argument default values
 
 Allowed only for enum values without arguments ([related issue](https://github.com/HaxeFoundation/haxe/issues/4287)).
@@ -283,6 +242,32 @@ enum abstract E(String) {
 }
 ```
 
+# Abstract "resolved" field set support
+
+Abstract types now support the "set" version of `@:op(a.b)` operator functions (aka "resolve")
+
+```haxe
+abstract DotAccess<T>(Map<String,T>) {
+	public function new() {
+		this = new Map();
+	}
+
+	@:op(a.b) function get(field:String):T {
+		return this[field];
+	}
+
+	@:op(a.b) function set(field:String, value:T):T {
+		return this[field] = value;
+	}
+}
+
+...
+
+var d = new DotAccess();
+d.hello = 5;
+trace(d.hello);
+```
+
 # Extern fields without `@:`
 
 ```haxe
@@ -300,6 +285,44 @@ Still available for extern classes.
 
 - [HXP-0004](https://github.com/HaxeFoundation/haxe-evolution/blob/master/proposals/0004-intersection-types.md#intersection-types)
 - [Discussion](https://github.com/HaxeFoundation/haxe-evolution/pull/46)
+
+# Custom property accessor is no longer supported.
+
+Custom property accessors (using function names), which were deprecated 3.x releases have been removed.  Instead, use `set`, and `get` for property declarations.
+
+Old-style (3.X era) example:
+```haxe
+class Test {
+  
+  @:isVar var myvar(get_var, set_var) : String = "Something";
+  
+  static function main() {
+    trace (new Test().get_var());
+  }
+  
+  public function new() {}
+  
+  public function get_var() : String { return myvar; }
+  public function set_var(s:String) : String { return myvar = s;}
+}
+```
+
+Change the property accessor types to `(set, get)`, and use the standard getter/setter names composed of the prefix `get_` or `set_` followed by the property name:
+```haxe
+class Test {
+  
+  @:isVar var myvar(get, set) : String = "Something";
+  
+  static function main() {
+    trace (new Test().get_myvar());
+  }
+  
+  public function new() {}
+  
+  public function get_myvar() : String { return myvar; }
+  public function set_myvar(s:String) : String { return myvar = s; }
+}
+```
 
 # Removed comma-separated type param constraints syntax
 
@@ -365,10 +388,4 @@ extern enum abstract SomeEnum(String) {
 }
 ```
 
-
-
 The `@:fakeEnum` feature was used mostly in Flash extern, which were reworked to use enum abstract instead.
-
-# Kudos
-
-@ncannasse, @Simn, @hughsando, @markknol, @Gama11, @haxiomic, @RealyUniqueName, @nadako

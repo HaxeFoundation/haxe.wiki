@@ -257,7 +257,7 @@ class HaxeClass extends FlashClass {
 ```
 `@:setter(propertyName)` and `@:getter(propertyName)` are not needed anymore.
 
-# Switching on `this` in member methods of enum abstracts
+## Switching on `this` in member methods of enum abstracts
 
 Since Haxe 4 `this` is not implicitly promoted to the enum abstract type for pattern matching inside of member methods of enum abstracts.
 ```haxe
@@ -283,3 +283,6 @@ enum abstract Volume(String) {
     };
 }
 ``` 
+
+## "operator" keyword
+`operator` is a new keyword and can no longer be used as an identifier.

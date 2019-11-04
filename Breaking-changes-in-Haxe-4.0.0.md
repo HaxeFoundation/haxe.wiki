@@ -271,3 +271,15 @@ enum abstract Volume(String) {
     };
 }
 ```
+As a workaround use untyped cast and checktype syntax:
+```haxe
+enum abstract Volume(String) {
+  var Loud = "loud";
+  var Quiet = "quiet";
+  public function beep()
+    switch (cast this:Volume) {
+      case Loud:  // Works
+      default: 
+    };
+}
+``` 

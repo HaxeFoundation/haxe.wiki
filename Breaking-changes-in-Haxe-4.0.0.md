@@ -284,5 +284,5 @@ enum abstract Volume(String) {
 }
 ``` 
 
-## "operator" keyword
-`operator` is a new keyword and can no longer be used as an identifier.
+## "operator" and "overload" keywords
+`operator` and `overload` are new keywords reserved for future features and can no longer be used as identifiers.

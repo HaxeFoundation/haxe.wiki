@@ -109,6 +109,10 @@ Besides speed, the `eval` target has support for interactive debugging, currentl
 
 Haxe 4 goes with [HashLink](https://hashlink.haxe.org/) - the new high-performance run-time developed specifically for Haxe, featuring bytecode+JIT and C output, simple C interop and access to low-level numeric types and pointers.
 
+# JVM
+
+Java Virtual Machine (JVM) is added as new Haxe compiler target. Generate JVM byte code directly from Haxe bypassing Java compilation step by adding `-D jvm` to your project targeting Java. The compilation time is much faster due to the skipped Java step.
+
 # Call-site inlining
 
 It's now possible to inline function calls and inlineable class instantiations by specifying `inline` keyword before call/new expression:

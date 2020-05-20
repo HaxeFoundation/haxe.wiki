@@ -105,6 +105,5 @@ The first successful match is used, in order:
 
 The following haxelib features are currently not covered by default behavior (without lock file)
 - local repositories (`haxelib newrepo`)
-- `haxelib dev` paths (can be done per project using a specific lock file) -- TODO : still allow the set a global override for the frontend !
-
+- `haxelib dev` paths (when you have a lock file, needs to use Global Override instead)
 

@@ -103,7 +103,7 @@ The first successful match is used, in order:
 
 ### Legacy haxelib features
 
-The following haxelib features are currently not covered by default behavior (without lock file)
+The following haxelib features are currently not covered:
 - local repositories (`haxelib newrepo`)
 - `haxelib dev` paths (when you have a lock file, needs to use Global Override instead)
 

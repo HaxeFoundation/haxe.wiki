@@ -44,7 +44,7 @@ Here's the minimal format of the lock file as written by the package manager:
     "path": "${haxelib}/mylib/1.5.3",
     "dependencies": ["otherlib"]
   }
-  // ...
+  ...
 }
 ```
 

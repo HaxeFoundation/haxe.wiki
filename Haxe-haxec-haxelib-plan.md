@@ -8,6 +8,33 @@ There are three executables, each with separate versioning.
  - `haxec`
  - `haxelib`
 
+## `haxec` (the backend)
+
+The compiler itself is renamed to `haxec`. It behaves like the current compiler except that the following CLI arguments are deprecated:
+
+ - `-lib`
+ - `--each`
+ - `--next`
+ - `--cwd`
+
+## `haxelib` (the package manager)
+
+The package manager still has the general functionality of the old manager when running in a directory without a scope (a warning may be emitted when installing globally?). It has the new command `haxelib scope init`.
+
+It can also download, install, and select compiler versions (reserved haxelib package `haxe`?)
+
+Haxelibs with a dev version `haxelib dev lib ...` take priority over any scope-resolved libraries.
+
+## Scope convention
+
+The convention is a `haxelib-lock.json` file in a project directory. It contains the required field `dependencies`, listing library names along with their exact version, which may be:
+
+ - haxelib semver
+ - github/svn URL + commit
+ - relative path, possibly with environment variables
+
+Both `haxe` and `haxelib` can be asked to use a different scope with the `--lock-file` argument. In this case, the path provided overrides `haxelib-lock.json`.
+
 ## `haxe` (the frontend)
 
 The new default exectuable becomes `haxe`, replacing the functionality of Haxeshim. It is fairly simple and takes care of:
@@ -68,29 +95,10 @@ The first successful match is used, in order:
  - `haxec` in system `PATH`
  - resolve `haxec` as a haxelib (see [library resolution](#library-resolution))
 
-## `haxec` (the backend)
+### Legacy haxelib features
 
-The compiler itself is renamed to `haxec`. It behaves like the current compiler except that the following CLI arguments are deprecated:
+The following haxelib features are currently not covered by default behavior (without lock file)
+- local repositories (`haxelib newrepo`)
+- `haxelib dev` paths (requires per project specific lock file - maybe NG ?)
 
- - `-lib`
- - `--each`
- - `--next`
- - `--cwd`
 
-## `haxelib` (the package manager)
-
-The package manager still has the general functionality of the old manager when running in a directory without a scope (a warning may be emitted when installing globally?). It has the new command `haxelib scope init`.
-
-It can also download, install, and select compiler versions (reserved haxelib package `haxe`?)
-
-Haxelibs with a dev version `haxelib dev lib ...` take priority over any scope-resolved libraries.
-
-## Scope convention
-
-The convention is a `haxelib-lock.json` file in a project directory. It contains the required field `dependencies`, listing library names along with their exact version, which may be:
-
- - haxelib semver
- - github/svn URL + commit
- - relative path, possibly with environment variables
-
-Both `haxe` and `haxelib` can be asked to use a different scope with the `--lock-file` argument. In this case, the path provided overrides `haxelib-lock.json`.

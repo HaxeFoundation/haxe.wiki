@@ -83,8 +83,8 @@ Environment variables can be used in the `path` field and are resolved according
 
 When there is no `haxelib-lock.json` (or override file), libraries are resolved differently:
 
- - if defined, `HAXELIB_LIBRARY_PATH` is used, otherwise read `${haxelib}/mylib/.current`
- - set default path to `${haxelib}/mylib/<current>`
+ - read path into `${haxelib}/mylib/.dev`
+ - if does not exist read version into `${haxelib}/mylib/.current` and set default path to `${haxelib}/mylib/<version>`
  - read `haxelib.json` (if exists) for dependencies
 
 ### `haxec` resolution

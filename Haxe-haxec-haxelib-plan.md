@@ -37,14 +37,14 @@ The front end is also usable as a library, to allow embedding the logic of scope
 
 Here's the minimal format of the lock file as written by the package manager:
 
-```json
+```js
 {
   "mylib": {
     "version": "1.5.3",
     "path": "${haxelib}/mylib/1.5.3",
     "dependencies": ["otherlib"]
   }
-  ...
+  // ...
 }
 ```
 

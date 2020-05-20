@@ -55,6 +55,7 @@ When there is no `haxelib-lock.json` (or override file), libraries are resolved 
 
  - if defined, `HAXELIB_LIBRARY_PATH` is used, otherwise read `${haxelib}/mylib/.current`
  - set default path to `${haxelib}/mylib/<current>`
+ - read `haxelib.json` (if exists) for dependencies
 
 ### `haxec` resolution
 

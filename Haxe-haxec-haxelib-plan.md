@@ -47,7 +47,7 @@ Here's the format of the lock file as written by the package manager:
 }
 ```
 
-When `-lib mylib` is found, the front end will replace it with `-D mylib=1.5.3 -cp /path/to/haxelib/mylib/1.5.3` (+ additional arguments from `extraArguments.hxml`, if present).
+When `-lib mylib` is found, the front end will replace it with `-D mylib=1.5.3 -cp /path/to/haxelib/mylib/1.5.3` (+ additional arguments from `extraArguments.hxml`, if present) as well as all libraries mylib dependends on, recursively.
 
 Environment variables can be used in the `path` field and are resolved according to the system environment variables. There is a special path for the `haxelib` variable: if defined, `HAXELIB_LIBRARY_PATH` is used instead, otherwise reads the content of the file `${HOME}/.haxelib` (or its equivalent on other OS).
 

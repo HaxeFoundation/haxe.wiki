@@ -12,7 +12,7 @@ There are three executables, each with separate versioning.
 
 The new default exectuable becomes `haxe`, replacing the functionality of Haxeshim. It is fairly simple and takes care of:
 
- - Scope management. It understands the scope convention (see below), using it to resolve compiler versions and library versions. Scope can be overridden with `--lock-file`.
+ - Scope management. It understands the [scope convention](#scope-convention), using it to resolve compiler versions and library versions. Scope can be overridden with `--lock-file`.
  - HXML parsing and normalisation. It can parse HXML files. `--next` and `--each` are parsed and result in separate calls to `haxec`. `-lib` is parsed and resolves to `-D` + `-cp` (+ optionally extra arguments) based on the scope convention. All paths are resolved to absolute paths. `${haxelib}` paths are resolved.
  - Resolving the default `haxec` version, when one is not specified in the scope.
  - Allows the new scoping convention and CLI arguments to be used with older versions of `haxe` and `haxelib`.

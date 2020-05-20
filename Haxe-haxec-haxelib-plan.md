@@ -60,6 +60,8 @@ The front end is also usable as a library, to allow embedding the logic of scope
  - Resolve `haxec` binary using [`haxec` resolution](#haxec-resolution).
  - Calls `haxec` with the expanded arguments.
 
+The order in which -lib are expanded and replaced in arguments should be the same the current haxe compiler does (see `haxelib path <lib>` output too regarding dependencies).
+
 ### Library resolution
 
 Here's the minimal format of the lock file as written by the package manager:

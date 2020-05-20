@@ -35,7 +35,7 @@ The front end is also usable as a library, to allow embedding the logic of scope
 
 ### Library resolution
 
-Here's the format of the lock file as written by the package manager:
+Here's the minimal format of the lock file as written by the package manager:
 
 ```json
 {
@@ -44,6 +44,7 @@ Here's the format of the lock file as written by the package manager:
     "path": "${haxelib}/mylib/1.5.3",
     "dependencies": ["otherlib"]
   }
+  ...
 }
 ```
 

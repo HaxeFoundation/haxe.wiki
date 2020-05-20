@@ -27,13 +27,17 @@ Haxelibs with a dev version `haxelib dev lib ...` take priority over any scope-r
 
 ## Scope convention
 
-The convention is a `haxelib-lock.json` file in a project directory. It contains the required field `dependencies`, listing library names along with their exact version, which may be:
+The convention is a `haxelib-lock.json` file in a project directory (see below for minimal format).
 
- - haxelib semver
- - github/svn URL + commit
- - relative path, possibly with environment variables
+Both `haxe` and `haxelib` can be asked to use a different scope with the `--lock-file` argument. In this case, the path provided overrides `haxelib-lock.json`, in the sense as both are used but the lock file can override some definition in haxelib-lock.json
 
-Both `haxe` and `haxelib` can be asked to use a different scope with the `--lock-file` argument. In this case, the path provided overrides `haxelib-lock.json`.
+### Global override
+
+It is possible to define a global override file (stored in HAXELIB_OVERRIDE_PATH, or if not defined `$(HOME)/haxelib-global-lock.json`). If present, this global override file takes precedence globally over all local files.
+
+Uses cases:
+- test new library version on many projects without changing configuration
+- same with different haxe compiler version
 
 ## `haxe` (the frontend)
 

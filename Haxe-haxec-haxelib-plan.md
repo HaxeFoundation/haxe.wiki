@@ -92,14 +92,3 @@ The convention is a `haxelib-lock.json` file in a project directory. It contains
  - relative path, possibly with environment variables
 
 Both `haxe` and `haxelib` can be asked to use a different scope with the `--lock-file` argument. In this case, the path provided overrides `haxelib-lock.json`.
-
-## Workflow
-
-With new versions of `haxe`, `haxec`, and `haxelib`, and assuming a local scope `haxelib-lock.json` exists, running `haxe build.hxml` will:
-
- 1. Read the local scope. Normalise `build.hxml` into separate compiler invocations and a list of compiler version + library versions.
- 2. Invoke `haxelib` to obtain the path to the required compiler version.
- 3. Invoke `haxelib` to obtain the paths and parameters of the required libraries.
- 3. Invoke (the correct version of) `haxec` with resolved, absolute paths.
-
-Without a local `haxelib-lock.json` the behaviour is the similar, but a global default is used for `haxec`, and library versions are determined by referencing the haxelib library path directly (`<haxelib library path>/<library name>/.current`).

@@ -41,7 +41,7 @@ Here's the format of the lock file as written by the package manager:
 {
   "mylib": {
     "version": "1.5.3",
-    "path": "${haxelib}/mylib/1.5.3"
+    "path": "${haxelib}/mylib/1.5.3",
     "dependencies": ["otherlib"]
   }
 }

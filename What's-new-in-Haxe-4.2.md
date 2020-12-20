@@ -1,3 +1,5 @@
+This release brings a number of more conventional language features to Haxe.
+
 # Module-level fields
 
 It is now possible to define variables and methods directly in modules, without creating a class:

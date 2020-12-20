@@ -64,3 +64,18 @@ function main() {
 ```
 
 Support for non-`extern` method overloading might be added in future.
+
+# Rest arguments
+
+Haxe now has unified rest/variadic arguments support for both normal and extern functions, including new syntax for declaring and applying rest arguments:
+
+```haxe
+function printf(format:String, ...rest:Any):String {
+	return "implement me";
+}
+
+function main() {
+	var args = [1, 2];
+	printf("%d %d", ...args);
+}
+```

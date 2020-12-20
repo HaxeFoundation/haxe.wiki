@@ -79,3 +79,20 @@ function main() {
 	printf("%d %d", ...args);
 }
 ```
+
+# Per-thread event loop
+
+On targets that have threading support it is now possible to attach an event loop to a thread. The `EventLoop` API allows adding "event" functions to be executed in a thread, automatically keeping the thread alive until there are no more events scheduled.
+
+```haxe
+import sys.thread.Thread;
+
+function main() {
+	var currentThread = Thread.current();
+	currentThread.events.run(() -> trace("event!"));
+}
+```
+
+This is an important step for implementing cross-platform asynchronous I/O API we have planned.
+
+Note that `haxe.Timer` will now always execute its callbacks in the thread in which it was created.

@@ -14,7 +14,7 @@ Read more about this feature in the [Haxe Blog](https://haxe.org/blog/module-lev
 
 # Abstract classes
 
-Classes and their methods can now have the `abstract` modifier. For classes it means that it's not possible to create instances of this class, even if it has a constructor. For methods it means that such methods cannot have an implementation and must be provided in child classes, similarly to `interface` methods. Any non-`abstract` class extending an `abstract` one must override all its `abstract` functions and provide implementations.
+Classes and their methods can now have the `abstract` modifier. For classes it means that it's not possible to create instances of this class, even if it has a constructor. For methods it means that such methods cannot have an implementation and must be provided in child classes, similarly to `interface` methods. Any non-`abstract` class extending an `abstract` one must provide implementations of all its `abstract` functions.
 
 ```haxe
 abstract class Base {
@@ -22,7 +22,7 @@ abstract class Base {
 }
 
 class Sub extends Base {
-	override function getValue():Int {
+	function getValue():Int {
 		return 42;
 	}
 }

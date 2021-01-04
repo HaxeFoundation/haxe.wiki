@@ -69,7 +69,7 @@ Support for non-`extern` method overloading might be added in future.
 
 # Rest arguments
 
-Haxe now has unified rest/variadic arguments support for both normal and extern functions, including new syntax for declaring and applying rest arguments:
+Haxe now has unified rest/variadic arguments support for both normal and extern functions, including new syntax for declaring and applying rest arguments using the new unary "spread" operator:
 
 ```haxe
 function printf(format:String, ...rest:Any):String {

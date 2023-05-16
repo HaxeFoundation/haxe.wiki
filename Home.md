@@ -1,11 +1,4 @@
-### Haxe 4.2.4 (Stable Version)
-
-<a href="https://linkify.me/5irY7mk"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/winlogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://linkify.me/5irY7mk">Haxe for Windows</a>
-
-<a href="https://github.com/HaxeFoundation/haxe/releases"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/maclogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/HaxeFoundation/haxe/releases">Haxe for Mac</a>
-
-<a href="https://github.com/HaxeFoundation/haxe/releases"><img src="https://www.rvmis.com/vendor/Tux.svg.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/HaxeFoundation/haxe/releases">Haxe for Linux</a>
-
+### Welcome to the Haxe wiki!
 
 
 For information on on using Haxe, consult the [Haxe documentation](https://haxe.org/documentation):

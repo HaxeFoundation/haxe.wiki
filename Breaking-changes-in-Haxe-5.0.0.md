@@ -49,7 +49,28 @@ function main() {
 ```
 
 In Haxe 5, compiler will complain with `(?opt : Null<String>) -> Void should be () -> Void`.
-This can be fixed by using a lambda instead of `bind`:
+
+This can be fixed by explicitly adding `null` for optional args:
+
+```haxe
+function f(notOpt:Int, ?opt:String) {}
+function g(notOpt:Int, alsoNotOpt:Bool, ?opt:String) {}
+function foo(cb:Void->Void) {}
+function bar(cb:Bool->Void) {}
+
+function main() {
+  var f1 = f.bind(1, null);
+  $type(f1); // () -> Void
+  foo(f1); // Ok
+
+  // And if you need to skip arguments:
+  var g1 = g.bind(1, _, null);
+  $type(g1); // (alsoNotOpt : Bool) -> Void
+  bar(g1); // Ok
+}
+```
+
+You can also use a lambda instead of `bind`:
 
 ```haxe
 function f(notOpt:Int, ?opt:String) {}
@@ -62,4 +83,4 @@ function main() {
 }
 ```
 
-This works in both Haxe 4 and 5.
+Those solutions work in both Haxe 4 and 5.

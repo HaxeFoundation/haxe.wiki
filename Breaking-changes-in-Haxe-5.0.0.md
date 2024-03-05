@@ -1,4 +1,22 @@
+## Preparing for migration
+
+We introduced a new `haxe-next` define in 4.3.x versions, which when defined
+(`-D haxe-next`) will enable some behavior from next versions of Haxe, allowing
+you to start migrating your code.
+
+Currently (with Haxe 4.3.4), `haxe-next` define will:
+
+* Enable [`bind` typing with optional arguments](#bind-typing-with-optional-arguments)
+* Enable [don't infer string on concat](#dont-infer-string-on-concat)
+* Enable [Macro build order consistency fixes](#macro-build-order-consistency-fixes), altering build macro order
+* Display deprecation warnings for deprecated defines
+* Warn when using `is` as identifier
+
+More may be added later while we move closer to Haxe 5.0 release.
+
 ## `bind` typing with optional arguments
+
+> Changed in [#11533](https://github.com/HaxeFoundation/haxe/pull/11533)
 
 Haxe 4 hides trailing optional arguments when using `bind` on a function:
 
@@ -84,3 +102,41 @@ function main() {
 ```
 
 Those solutions work in both Haxe 4 and 5.
+
+## Macro build order consistency fixes
+
+> Changed in [#11582](https://github.com/HaxeFoundation/haxe/pull/11582)
+
+TODO
+
+## Don't infer string on concat
+
+> Changed in [#11318](https://github.com/HaxeFoundation/haxe/pull/11318)
+
+TODO
+
+## Rework module resolution
+
+> Changed in #11168
+
+TODO
+
+## Delay typer creation to after init macros
+
+> Changed in #11323 \
+> See also removed API from `haxe.macro.Compiler` #11540
+
+TODO
+
+## Don't create a class field for every enum field
+
+> Changed in #11452
+
+TODO \
+This can have an impact on macros that look at the anon fields
+
+## Only set cf_expr_unoptimized if we think we need it
+
+> Changed in #11462
+
+TODO

@@ -36,6 +36,7 @@ General improvements:
 * Add "Custom" target ([#11128](https://github.com/HaxeFoundation/haxe/pull/11128))
 * [server] add support for ipv6 addresses for --wait/--connect ([#11310](https://github.com/HaxeFoundation/haxe/pull/11310))
 * Allow boolean operators in patterns ([#11157](https://github.com/HaxeFoundation/haxe/pull/11157))
+* Functional interface support ([#11019](https://github.com/HaxeFoundation/haxe/pull/11019))
 * added haxe.macro.Context.resolveContextType
 * [macro] add TypeTools.toBaseType() ([#11153](https://github.com/HaxeFoundation/haxe/pull/11153))
 * Add TypeTools.resolveTypeParameters ([#11053](https://github.com/HaxeFoundation/haxe/pull/11053))
@@ -61,6 +62,7 @@ Bugfixes:
 * [macro] build metadata with basic types from current context ([#11336](https://github.com/HaxeFoundation/haxe/pull/11336))
 * [macro] fix TVar resolution ([#11339](https://github.com/HaxeFoundation/haxe/pull/11339))
 * [typer] give better "Cannot extend by" error ([#11352](https://github.com/HaxeFoundation/haxe/pull/11352))
+* [JVM] Function arguments with type parameters not generating correctly ([#11362](https://github.com/HaxeFoundation/haxe/pull/11362))
 * Inline ctors improved handling of ignored exprs. ([#11356](https://github.com/HaxeFoundation/haxe/pull/11356))
 * [parser] catch duplicate #else ([#11208](https://github.com/HaxeFoundation/haxe/pull/11208))
 * [matcher] don't allow null-only switches if we need a value ([#11366](https://github.com/HaxeFoundation/haxe/pull/11366))

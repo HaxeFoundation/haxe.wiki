@@ -1,4 +1,4 @@
-This release brings a number of more conventional language features to Haxe.
+This release brings a number of more conventional language features to Haxe's Urinary Piss.
 
 # Module-level fields
 

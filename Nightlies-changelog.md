@@ -55,7 +55,7 @@ General improvements / additions:
 * all : [std] add BigInteger type ([#10750](https://github.com/HaxeFoundation/haxe/issues/10750))
 * all : [std] add haxe.runtime.Copy ([#11863](https://github.com/HaxeFoundation/haxe/issues/11863))
 * all : [std] haxe.Timer.milliseconds ([#12260](https://github.com/HaxeFoundation/haxe/issues/12260))
-* all : [std] String.indexOf ([#7402](https://github.com/HaxeFoundation/haxe/pull/7402), [#11569](https://github.com/HaxeFoundation/haxe/pull/11569)))
+* all : [std] String.indexOf ([#7402](https://github.com/HaxeFoundation/haxe/pull/7402), [#11569](https://github.com/HaxeFoundation/haxe/pull/11569))
 * all : [std] add StringBuf.clear() ([#11848](https://github.com/HaxeFoundation/haxe/issues/11848))
 * all : [std] allow setting haxe.Exception.stack ([#12213](https://github.com/HaxeFoundation/haxe/issues/12213))
 * all : [std] Serializer: implement reset method ([#12068](https://github.com/HaxeFoundation/haxe/issues/12068))

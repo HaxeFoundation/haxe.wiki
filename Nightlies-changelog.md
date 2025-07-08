@@ -10,7 +10,7 @@ See [Breaking changes in Haxe 5.0.0](https://github.com/HaxeFoundation/haxe/wiki
 
 General improvements / additions:
 
-* [std] add methods to get Map and EReg sizes (#11961)
+* [std] add methods to get Map and EReg sizes ([#11961](https://github.com/HaxeFoundation/haxe/pull/11961))
 
 Bugfixes:
 

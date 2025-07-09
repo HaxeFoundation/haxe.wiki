@@ -1,4 +1,5 @@
 Changes available in nightlies, that will be included in next release of Haxe (5.0).
+
 If you've missed it, changes from Haxe [5.0.0-preview.1](https://haxe.org/download/version/5.0.0-preview.1/) are also included.
 
 ## API removal

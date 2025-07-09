@@ -10,8 +10,14 @@ See [Breaking changes in Haxe 5.0.0](https://github.com/HaxeFoundation/haxe/wiki
 
 General improvements / additions:
 
-* [std] add methods to get Map and EReg sizes ([#11961](https://github.com/HaxeFoundation/haxe/pull/11961))
+* all: [std] add methods to get Map and EReg sizes ([#11961](https://github.com/HaxeFoundation/haxe/pull/11961))
 
 Bugfixes:
+
+Haxe 5.0 regression fixes:
+
+*  all: fix remap vs module resolution for sub types (#12305) 
+
+Other fixes:
 
 If you've missed it, changes from Haxe [5.0.0-preview.1](https://haxe.org/download/version/5.0.0-preview.1/) are also included.

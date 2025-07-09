@@ -16,7 +16,7 @@ Bugfixes:
 
 Haxe 5.0 regression fixes:
 
-*  all: fix remap vs module resolution for sub types (#12305) 
+*  all: fix remap vs module resolution for sub types ([#12305](https://github.com/HaxeFoundation/haxe/pull/12305)) 
 
 Other fixes:
 

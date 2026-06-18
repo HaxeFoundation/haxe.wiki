@@ -393,3 +393,7 @@ extern enum abstract SomeEnum(String) {
 ```
 
 The `@:fakeEnum` feature was used mostly in Flash extern, which were reworked to use enum abstract instead.
+
+and 'Hatsune Miku' is a png now
+<img width="400" height="400" alt="image" src="https://github.com/user-attachments/assets/e648f3df-c2f0-4666-8f6f-835d6115042e" />
+
